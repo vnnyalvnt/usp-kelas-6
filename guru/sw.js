@@ -1,5 +1,5 @@
 /* Menyimpan kerangka aplikasi agar cepat dibuka. Soal dan kunci tidak disimpan di sini. */
-const N='ruang-soal-16-0',F=['./','index.html','manifest.json','huruf.woff2','judul.woff2','ikon-180.png','ikon-192.png','ikon-512.png','ikon-penuh-512.png'];
+const N='ruang-soal-18-0',F=['./','index.html','manifest.json','huruf.woff2','judul.woff2','ikon-180.png','ikon-192.png','ikon-512.png','ikon-penuh-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ruang-soal-')&&x!==N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.href.startsWith(self.registration.scope))return;

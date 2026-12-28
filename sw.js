@@ -1,5 +1,5 @@
 /* Halaman murid dibuka cepat dan tetap terbaru. Soal, jawaban, dan nilai tidak disimpan di sini. */
-const N='usp-murid-8ce6f142b0',F=['index.html','server.js','gambar.js','tiga.js','manifest.json','ikon-180.png','ikon-192.png','guru/huruf.woff2','guru/judul.woff2'],AKAR=new URL('./',self.location).href;
+const N='usp-murid-3d3189624e',F=['index.html','server.js','gambar.js','tiga.js','manifest.json','ikon-180.png','ikon-192.png','guru/huruf.woff2','guru/judul.woff2'],AKAR=new URL('./',self.location).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>Promise.allSettled(F.map(async u=>{const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(AKAR+u,r);}))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('usp-murid-')&&x!==N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const k=e.request.url.split(/[?#]/)[0];if(e.request.method!=='GET'||!k.startsWith(AKAR)||!F.includes(k.slice(AKAR.length)))return;
